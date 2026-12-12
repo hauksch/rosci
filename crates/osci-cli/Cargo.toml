@@ -26,6 +26,6 @@ tempfile = "3"
 proptest = { workspace = true }
 sha2 = "0.11"
 # The CLI tests drive a scripted oscirs intermediary in-process.
-osci_rs = { package = "osci", git = "https://github.com/hauksch/oscirs", rev = "87ab0ce556ad867dfc28d8258a7d361f264c815f" }
-osci_core = { package = "osci-core", git = "https://github.com/hauksch/oscirs", rev = "87ab0ce556ad867dfc28d8258a7d361f264c815f" }
+osci_rs = { package = "osci", git = "https://github.com/hauksch/oscirs", rev = "7e7e73cb25ccbccf792dec9a05ad89f618e1a3f7" }
+osci_core = { package = "osci-core", git = "https://github.com/hauksch/oscirs", rev = "7e7e73cb25ccbccf792dec9a05ad89f618e1a3f7" }
 chrono = "0.4"

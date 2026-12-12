@@ -16,10 +16,10 @@ path = "src/lib.rs"
 [dependencies]
 # OSCI-Rust-Rewrite stack (dialogs, message compose/parse, crypto, transport).
 # Pinned by rev until oscirs starts tagging; bump via `cargo update -p osci_rs`.
-osci_rs = { package = "osci", git = "https://github.com/hauksch/oscirs", rev = "87ab0ce556ad867dfc28d8258a7d361f264c815f" }
-osci_crypto = { package = "osci-crypto", git = "https://github.com/hauksch/oscirs", rev = "87ab0ce556ad867dfc28d8258a7d361f264c815f" }
-osci_core = { package = "osci-core", git = "https://github.com/hauksch/oscirs", rev = "87ab0ce556ad867dfc28d8258a7d361f264c815f" }
-osci_transport = { package = "osci-transport", git = "https://github.com/hauksch/oscirs", rev = "87ab0ce556ad867dfc28d8258a7d361f264c815f" }
+osci_rs = { package = "osci", git = "https://github.com/hauksch/oscirs", rev = "7e7e73cb25ccbccf792dec9a05ad89f618e1a3f7" }
+osci_crypto = { package = "osci-crypto", git = "https://github.com/hauksch/oscirs", rev = "7e7e73cb25ccbccf792dec9a05ad89f618e1a3f7" }
+osci_core = { package = "osci-core", git = "https://github.com/hauksch/oscirs", rev = "7e7e73cb25ccbccf792dec9a05ad89f618e1a3f7" }
+osci_transport = { package = "osci-transport", git = "https://github.com/hauksch/oscirs", rev = "7e7e73cb25ccbccf792dec9a05ad89f618e1a3f7" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 thiserror = { workspace = true }
@@ -28,7 +28,7 @@ base64 = { workspace = true }
 # keystores use PBES1 3DES/RC2, so the legacy cipher features stay on.
 p12-keystore = "0.4"
 rand = "0.10"
-rsa = { version = "0.9.10", features = ["sha2"] }
+rsa = { version = "0.10" }
 tracing = { workspace = true }
 zeroize = { workspace = true, features = ["serde"] }
 
@@ -45,5 +45,5 @@ tempfile = "3"
 rand_core = { version = "0.6", features = ["getrandom"] }
 proptest = { workspace = true }
 # Integration tests drive the oscirs types directly (scripted mock).
-osci_rs = { package = "osci", git = "https://github.com/hauksch/oscirs", rev = "87ab0ce556ad867dfc28d8258a7d361f264c815f" }
-osci_core = { package = "osci-core", git = "https://github.com/hauksch/oscirs", rev = "87ab0ce556ad867dfc28d8258a7d361f264c815f" }
+osci_rs = { package = "osci", git = "https://github.com/hauksch/oscirs", rev = "7e7e73cb25ccbccf792dec9a05ad89f618e1a3f7" }
+osci_core = { package = "osci-core", git = "https://github.com/hauksch/oscirs", rev = "7e7e73cb25ccbccf792dec9a05ad89f618e1a3f7" }
