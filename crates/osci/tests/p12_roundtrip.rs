@@ -92,9 +92,7 @@ fn decrypter_round_trips_pkcs1v15_and_oaep() {
     let public = decrypter.certificate().rsa_public_key().unwrap();
 
     let secret: Vec<u8> = (0u8..32).collect();
-    // rsa 0.9's encrypt takes a rand_core 0.6 CryptoRng — OsRng from that
-    // trait level (unified with rsa's own rand_core), not rand 0.10's.
-    let mut rng = rand_core::OsRng;
+    let mut rng = rand::rng();
 
     // RSAES-PKCS1-v1_5
     let sealed = public
@@ -104,7 +102,7 @@ fn decrypter_round_trips_pkcs1v15_and_oaep() {
 
     // RSAES-OAEP (SHA-256/MGF1-SHA-256, the mock's transport flavour)
     let sealed = public
-        .encrypt(&mut rng, rsa::Oaep::new::<Sha256>(), &secret)
+        .encrypt(&mut rng, rsa::Oaep::<Sha256>::new(), &secret)
         .unwrap();
     assert_eq!(
         decrypter

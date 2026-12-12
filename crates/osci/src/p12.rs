@@ -27,7 +27,7 @@ use crate::error::Error;
 /// (leaf first, like the keystore stores it).
 #[derive(Clone)]
 pub struct P12Keypair {
-    key: rsa::RsaPrivateKey,
+    key: rsa::PrivateKey,
     /// Leaf certificate, as the oscirs crypto layer wants it.
     certificate: Certificate,
     /// The full chain from the keystore (leaf first).
@@ -50,7 +50,7 @@ impl P12Keypair {
             .private_key_chain()
             .ok_or_else(|| Error::Config("pkcs#12: no private key entry in keystore".into()))?;
 
-        let key = rsa::RsaPrivateKey::from_pkcs8_der(keychain.key().as_der())
+        let key = rsa::PrivateKey::from_pkcs8_der(keychain.key().as_der())
             .map_err(|e| Error::Config(format!("pkcs#12: private key: {e}")))?;
 
         let mut chain = Vec::new();
@@ -78,7 +78,7 @@ impl P12Keypair {
 
     /// The signing/decryption private key (for TLS client identity
     /// export, which needs PKCS#8).
-    pub fn key(&self) -> &rsa::RsaPrivateKey {
+    pub fn key(&self) -> &rsa::PrivateKey {
         &self.key
     }
 

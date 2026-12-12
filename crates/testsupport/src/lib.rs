@@ -56,6 +56,15 @@ pub struct MockIntermediary {
     _keepalive: Arc<AtomicBool>,
 }
 
+/// ring's provider is deprecated upstream (no post-quantum key exchange).
+/// For a localhost test endpoint that is irrelevant, and ring keeps the
+/// mock's build light — the mock terminates throwaway TLS, nothing more.
+/// Revisit when rustls drops the ring feature entirely.
+#[allow(deprecated)]
+fn ring_provider() -> rustls::crypto::CryptoProvider {
+    rustls::crypto::ring::default_provider()
+}
+
 impl MockIntermediary {
     /// Starts the mock with the generated test PKI (gen-pki.sh layout in
     /// `pki_dir`): the intermediary signs responses with
@@ -180,7 +189,7 @@ impl MockIntermediary {
         let dump_seq = Arc::new(AtomicUsize::new(0));
         let tls_config: Option<Arc<rustls::ServerConfig>> = match tls {
             Some((key_pem, cert_pem)) => {
-                let _ = rustls::crypto::ring::default_provider().install_default();
+                let _ = ring_provider().install_default();
                 let certs: Vec<rustls::pki_types::CertificateDer<'static>> =
                     Certificate::from_pem_bundle(&std::fs::read_to_string(cert_pem).map_err(
                         |e| std::io::Error::new(std::io::ErrorKind::InvalidInput, e.to_string()),
@@ -207,9 +216,9 @@ impl MockIntermediary {
                     rustls::pki_types::PrivatePkcs8KeyDer::from(key_der),
                 );
                 Some(Arc::new(
-                    rustls::ServerConfig::builder_with_provider(
-                        rustls::crypto::ring::default_provider().into(),
-                    )
+                    rustls::ServerConfig::builder_with_provider(std::sync::Arc::new(
+                        ring_provider(),
+                    ))
                     .with_safe_default_protocol_versions()
                     .map_err(|e| {
                         std::io::Error::new(std::io::ErrorKind::InvalidInput, e.to_string())
